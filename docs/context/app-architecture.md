@@ -16,9 +16,22 @@ Demo site for a fictional landscaping company, built with Vue 3, Vite 5 and Tail
 - `src/utils/validation.js`: `isEmail` and `isPhone` helpers for the quote form.
 - `src/assets/img/`: images. `@` aliases `src/` (see `vite.config.js`).
 
+## Motion, reveal and mobile bar
+
+- `src/directives/reveal.js`: `v-reveal` (optional value = delay in ms) fades an element up once when it scrolls into view. The hidden class is added from JS only; with reduced motion or no IntersectionObserver nothing is hidden. Registered in `src/main.js`.
+- `src/directives/countUp.js`: `v-count-up="stat.value"` counts the About stats up; the element always ends on the exact data string and keeps it with reduced motion.
+- `src/directives/canAnimate.js`: shared motion gate (IntersectionObserver present and no reduced motion) for both directives. Count-up markup: an `sr-only` span holds the final value and the animated span is `aria-hidden`.
+- `src/components/StarRating.vue`: decorative `aria-hidden` star row filled in proportion to a score (`about.stats` rating) via a clipped overlay; used in the hero trust row and the reviews badge.
+- `src/components/MobileCtaBar.vue`: fixed bottom Call / Free quote bar below `md`; hides while `#quote` is on screen. `Copyrights.vue` pads its bottom on mobile to clear it.
+- Other shared pieces: `AccentText.vue` (italic accent phrase), `WaveDivider.vue` (section edge), `CtaStrip.vue` (CTA after Projects and Reviews).
+
+## Data fields added
+
+In `contentData.js`: `accent` (substring of `title` to highlight; hero, about, services, banner, projects, team, reviews, quote), `about.stats[].key` plus `getStat(key)` (hero proof cards and reviews badge reuse the stats), `hero.phoneLabel`, `banner.phoneLabel`, `projectsCta`, `reviewsCta`, `quoteForm.contact`, `mobileBar`.
+
 ## Styling
 
-Tailwind config is `tailwind.config.js` with palettes `forest` (primary), `sand` (neutrals) and a terracotta accent, plus fonts. Prettier config is `.prettierrc.json`, ESLint is `.eslintrc.cjs`.
+Tailwind config is `tailwind.config.js` with palettes `forest` (primary), `sand` (neutrals) and a terracotta accent, `gold` (stars only), plus fonts. Fraunces italic is loaded for accent phrases. Prettier config is `.prettierrc.json`, ESLint is `.eslintrc.cjs`.
 
 ## Gotchas
 

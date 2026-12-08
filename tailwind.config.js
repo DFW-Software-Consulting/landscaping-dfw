@@ -29,10 +29,18 @@ export default {
         },
         // Accent: terracotta, used sparingly for calls to action
         clay: {
+          100: '#fbe9df',
+          200: '#f3cdb7',
+          300: '#e8a888',
           400: '#d98a63',
           500: '#c2693f',
           600: '#a8532f',
           700: '#8a4126'
+        },
+        // Warm gold, used only for review stars
+        gold: {
+          400: '#f0b93b',
+          500: '#d9a021'
         },
         ink: {
           DEFAULT: '#1d2a21',
@@ -51,10 +59,15 @@ export default {
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        float: {
+          '0%': { transform: 'translateY(0)' },
+          '100%': { transform: 'translateY(-8px)' }
         }
       },
       animation: {
-        'fade-up': 'fade-up 0.7s ease-out both'
+        'fade-up': 'fade-up 0.7s ease-out both',
+        float: 'float 6s ease-in-out infinite alternate'
       }
     }
   },

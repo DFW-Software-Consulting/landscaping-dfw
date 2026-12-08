@@ -6,7 +6,10 @@
         <a :href="metaData.phoneHref" class="inline-flex items-center gap-2 hover:text-white">
           <i class="fa-solid fa-phone" aria-hidden="true"></i>{{ metaData.phoneNumber }}
         </a>
-        <a :href="`mailto:${metaData.email}`" class="inline-flex items-center gap-2 hover:text-white">
+        <a
+          :href="`mailto:${metaData.email}`"
+          class="inline-flex items-center gap-2 hover:text-white"
+        >
           <i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ metaData.email }}
         </a>
       </div>

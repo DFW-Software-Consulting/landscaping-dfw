@@ -6,6 +6,13 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    /* Keeps a focused field clear of the fixed mobile CTA bar. */
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-bottom: 0;
+    }
   }
   body {
     @apply bg-sand-50 font-sans text-base leading-relaxed text-ink antialiased;
@@ -37,13 +44,23 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
   .section {
-    @apply py-16 sm:py-20 lg:py-24;
+    @apply py-20 sm:py-24 lg:py-28;
   }
   .eyebrow {
-    @apply mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-clay-600;
+    @apply mb-4 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-clay-600;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-0.5 w-7 rounded-full bg-current;
   }
   .section-title {
-    @apply text-3xl font-bold sm:text-4xl lg:text-5xl;
+    @apply text-balance text-4xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[3.4rem];
+  }
+  .accent-text {
+    @apply italic text-clay-600;
+  }
+  .accent-text-dark {
+    @apply italic text-clay-300;
   }
   .lead {
     @apply text-lg text-ink-muted;
@@ -55,7 +72,32 @@
     @apply btn bg-forest-700 text-white shadow-card hover:bg-forest-800 hover:shadow-lift active:bg-forest-900;
   }
   .btn-accent {
-    @apply btn bg-clay-600 text-white shadow-card hover:bg-clay-700 hover:shadow-lift;
+    @apply btn bg-clay-600 text-white shadow-card hover:-translate-y-0.5 hover:bg-clay-700 hover:shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-white/40 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn .fa-arrow-right {
+    @apply transition-transform duration-200;
+  }
+  .btn:hover .fa-arrow-right {
+    @apply translate-x-1;
+  }
+  .reveal {
+    transition:
+      opacity 0.7s ease-out,
+      translate 0.7s ease-out;
+  }
+  .reveal-hidden {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  /* Same layer and after the rule above, so a reduced-motion switch after mount un-hides everything. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-hidden {
+      opacity: 1;
+      translate: none;
+    }
   }
   .btn-outline {
     @apply btn border-2 border-forest-700 text-forest-800 hover:bg-forest-700 hover:text-white;

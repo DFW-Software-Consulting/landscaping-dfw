@@ -21,6 +21,7 @@
     </main>
     <FooterSection />
     <CopyrightsComponent />
+    <MobileCtaBar />
   </div>
 </template>
 
@@ -37,6 +38,7 @@ import ProjectsSection from './sections/Projects.vue'
 import TeamSection from './sections/Team.vue'
 import TestimonialSection from './sections/Testimonial.vue'
 import FooterSection from './sections/Footer.vue'
+import MobileCtaBar from './components/MobileCtaBar.vue'
 import CopyrightsComponent from './components/Copyrights.vue'
 
 defineOptions({ name: 'App' })
