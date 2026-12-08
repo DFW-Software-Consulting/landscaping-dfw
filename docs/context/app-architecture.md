@@ -22,7 +22,7 @@ Demo site for a fictional landscaping company, built with Vue 3, Vite 5 and Tail
 - `src/directives/countUp.js`: `v-count-up="stat.value"` counts the About stats up; the element always ends on the exact data string and keeps it with reduced motion.
 - `src/directives/canAnimate.js`: shared motion gate (IntersectionObserver present and no reduced motion) for both directives. Count-up markup: an `sr-only` span holds the final value and the animated span is `aria-hidden`.
 - `src/components/StarRating.vue`: decorative `aria-hidden` star row filled in proportion to a score (`about.stats` rating) via a clipped overlay; used in the hero trust row and the reviews badge.
-- `src/components/MobileCtaBar.vue`: fixed bottom Call / Free quote bar below `md`; hides while `#quote` is on screen. `Copyrights.vue` pads its bottom on mobile to clear it.
+- `src/components/MobileCtaBar.vue`: fixed bottom Call / Free quote bar below `md`; hides while `#quote` is on screen. `Copyrights.vue` pads its bottom on mobile to clear it. On mobile the bar's height, the back-to-top button (in `Copyrights.vue`, `fixed bottom-20 right-5`, `h-12`) and the copyright block's bottom padding (`8rem` plus the safe-area inset) depend on each other: the padding must clear both the bar and the button, so change them together.
 - Other shared pieces: `AccentText.vue` (italic accent phrase), `WaveDivider.vue` (section edge), `CtaStrip.vue` (CTA after Projects and Reviews).
 
 ## Data fields added
