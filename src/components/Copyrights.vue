@@ -1,5 +1,8 @@
 <template>
-  <div class="border-t border-forest-800 bg-forest-950 text-sm text-forest-200">
+  <!-- Bottom padding keeps the copyright text clear of the fixed mobile CTA bar. -->
+  <div
+    class="border-t border-forest-800 bg-forest-950 pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-sm text-forest-200 md:pb-0"
+  >
     <div
       class="container-x flex flex-col items-center justify-between gap-3 py-5 text-center md:flex-row md:text-left"
     >
@@ -37,7 +40,7 @@
     v-show="showTop"
     href="#top"
     aria-label="Back to top"
-    class="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-forest-700 text-white shadow-lift transition hover:bg-forest-800"
+    class="fixed bottom-20 right-5 z-40 md:bottom-5 flex h-12 w-12 items-center justify-center rounded-full bg-forest-700 text-white shadow-lift transition hover:bg-forest-800"
   >
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </a>

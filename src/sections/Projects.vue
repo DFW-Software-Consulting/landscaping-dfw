@@ -7,7 +7,7 @@
           <template #default="{ item, index }">
             <button
               type="button"
-              class="group relative block w-full overflow-hidden rounded-2xl text-left shadow-card focus-visible:outline-offset-4"
+              class="group relative block w-full overflow-hidden rounded-2xl text-left shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0 focus-visible:outline-offset-4"
               :aria-label="`View larger: ${item.title}, ${item.location}`"
               @click="open(index, $event)"
             >
@@ -35,6 +35,7 @@
           </template>
         </CardCarousel>
       </div>
+      <CtaStrip :cta="projectsCta" dark />
     </div>
 
     <dialog
@@ -53,7 +54,9 @@
           class="max-h-[70vh] w-full bg-black object-contain"
         />
         <figcaption class="p-5 pr-16">
-          <p class="text-sm text-forest-200">{{ active.category }} &middot; {{ active.location }}</p>
+          <p class="text-sm text-forest-200">
+            {{ active.category }} &middot; {{ active.location }}
+          </p>
           <p class="font-display text-xl font-bold">{{ active.title }}</p>
           <p class="mt-1 text-forest-100">{{ active.caption }}</p>
         </figcaption>
@@ -84,9 +87,10 @@
 <script setup>
 import { computed, ref } from 'vue'
 import CardCarousel from '@/components/CardCarousel.vue'
+import CtaStrip from '@/components/CtaStrip.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { projects } from '@/data/projectData'
-import { projectsIntro } from '@/data/contentData'
+import { projectsCta, projectsIntro } from '@/data/contentData'
 
 defineOptions({ name: 'ProjectsSection' })
 

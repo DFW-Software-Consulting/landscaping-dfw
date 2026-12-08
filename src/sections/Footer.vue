@@ -71,9 +71,13 @@
               :aria-invalid="!!error"
               :aria-describedby="error ? 'news-err' : undefined"
             />
-            <button type="submit" class="btn-accent !px-4 !py-2.5">{{ newsletter.submitLabel }}</button>
+            <button type="submit" class="btn-accent !px-4 !py-2.5">
+              {{ newsletter.submitLabel }}
+            </button>
           </div>
-          <p v-if="error" id="news-err" class="mt-2 text-sm font-medium text-red-300">{{ error }}</p>
+          <p v-if="error" id="news-err" class="mt-2 text-sm font-medium text-red-300">
+            {{ error }}
+          </p>
           <p v-if="sent" role="status" class="mt-2 text-sm font-medium text-forest-200">
             {{ newsletter.successMessage }}
           </p>

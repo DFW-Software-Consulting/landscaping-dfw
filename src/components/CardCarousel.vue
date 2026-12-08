@@ -5,7 +5,7 @@
     </template>
   </Carousel>
   <ul v-else class="grid gap-6 lg:gap-8" :class="gridClass">
-    <li v-for="(item, index) in items" :key="index" class="flex">
+    <li v-for="(item, index) in items" :key="index" v-reveal="(index % 3) * 120" class="flex">
       <slot :item="item" :index="index"></slot>
     </li>
   </ul>

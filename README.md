@@ -32,7 +32,7 @@ All copy lives in `src/data/`; no component edits needed for text changes:
 - `metaData.js`: company name, phone, email, address, social links, nav and footer links, credits
 - `contentData.js`: hero, about, section headings, banner, quote form and newsletter text
 - `servicesData.js`, `projectData.js`, `teamData.js`, `testimonialData.js`: cards and gallery
-- `tailwind.config.js`: color palette (`forest`, `sand`, `clay`) and fonts
+- `tailwind.config.js`: color palette (`forest`, `sand`, `clay`, plus `gold` for stars) and fonts
 - Images live in `src/assets/img/`; favicon in `public/`
 
 ## Deploy

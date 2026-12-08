@@ -6,7 +6,7 @@
         <CardCarousel :items="teamMembers" label="Team members" :autoplay="false">
           <template #default="{ item }">
             <article
-              class="w-full overflow-hidden rounded-2xl border border-sand-200 bg-sand-50 text-center transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="group w-full overflow-hidden rounded-2xl border border-sand-200 bg-sand-50 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <img
                 :src="item.image"
@@ -14,7 +14,7 @@
                 width="550"
                 height="650"
                 loading="lazy"
-                class="aspect-[4/4] w-full object-cover object-top"
+                class="aspect-[4/4] w-full object-cover object-top transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <div class="p-6">
                 <h3 class="font-sans text-xl font-semibold tracking-normal">{{ item.name }}</h3>

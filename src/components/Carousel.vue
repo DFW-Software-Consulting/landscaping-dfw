@@ -40,7 +40,9 @@
         v-if="autoplay && !reducedMotion"
         type="button"
         class="carousel-btn"
-        :aria-label="userPaused ? 'Start automatic slide rotation' : 'Pause automatic slide rotation'"
+        :aria-label="
+          userPaused ? 'Start automatic slide rotation' : 'Pause automatic slide rotation'
+        "
         @click="userPaused = !userPaused"
       >
         <i :class="userPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause'" aria-hidden="true"></i>
@@ -77,11 +79,7 @@ let mql = null
 
 const playing = computed(
   () =>
-    props.autoplay &&
-    !reducedMotion.value &&
-    !userPaused.value &&
-    !hovering.value &&
-    !focused.value
+    props.autoplay && !reducedMotion.value && !userPaused.value && !hovering.value && !focused.value
 )
 
 const next = () => (current.value = (current.value + 1) % props.slides.length)
