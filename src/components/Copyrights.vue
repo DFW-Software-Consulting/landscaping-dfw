@@ -1,7 +1,7 @@
 <template>
-  <!-- Bottom padding keeps the copyright text clear of the fixed mobile CTA bar. -->
+  <!-- Mobile bottom padding clears the fixed CTA bar and the back-to-top button above it (bottom-20 + h-12 + gap). -->
   <div
-    class="border-t border-forest-800 bg-forest-950 pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-sm text-forest-200 md:pb-0"
+    class="border-t border-forest-800 bg-forest-950 pb-[calc(8rem+env(safe-area-inset-bottom))] text-sm text-forest-200 md:pb-0"
   >
     <div
       class="container-x flex flex-col items-center justify-between gap-3 py-5 text-center md:flex-row md:text-left"
